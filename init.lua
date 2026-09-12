@@ -77,6 +77,8 @@ do
   vim.o.list = true
   vim.opt.listchars = { tab = '» ', trail = '·', nbsp = '␣' }
 
+  vim.opt.guicursor:append("a:blinkwait700-blinkoff400-blinkon250")
+
   -- Preview substitutions live, as you type!
   vim.o.inccommand = 'split'
 
@@ -284,6 +286,11 @@ do
       topdelete = { text = '‾' }, ---@diagnostic disable-line: missing-fields
       changedelete = { text = '~' }, ---@diagnostic disable-line: missing-fields
     },
+    on_attach = function(bufnr)
+      local gs = require('gitsigns')
+      vim.keymap.set('n', ']g', function() gs.nav_hunk('next') end, { buffer = bufnr, desc = 'Next Git hunk' })
+      vim.keymap.set('n', '[g', function() gs.nav_hunk('prev') end, { buffer = bufnr, desc = 'Previous Git hunk' })
+    end
   }
 
   -- Useful plugin to show you pending keybinds.
@@ -434,6 +441,9 @@ do
   vim.keymap.set('n', '<leader>s.', builtin.oldfiles, { desc = '[S]earch Recent Files ("." for repeat)' })
   vim.keymap.set('n', '<leader>sc', builtin.commands, { desc = '[S]earch [C]ommands' })
   vim.keymap.set('n', '<leader><leader>', builtin.buffers, { desc = '[ ] Find existing buffers' })
+  vim.keymap.set('n', '<leader>sF', function()
+      builtin.find_files({ no_ignore = true, hidden = true })
+    end, { desc = '[S]earch All [F]iles' })
 
   -- Add Telescope-based LSP pickers when an LSP attaches to a buffer.
   -- If you later switch picker plugins, this is where to update these mappings.
@@ -1004,6 +1014,27 @@ do
   }
 end
 
+-- CodeDiff.nvim
+do
+  vim.pack.add { gh "esmuellert/codediff.nvim" }
+  -- cmd = "CodeDiff",
+  require('codediff').setup {
+    -- Highlight configuration
+    diff = {
+      layout = "side-by-side",             -- Diff layout: "side-by-side" (two panes) or "inline" (single pane with virtual lines)
+      gutter_signs = {
+        insert_text = "＋",
+        delete_text = "－",
+        highlight_numbers = true,
+        changed_priority = 100,
+        unchanged_priority = nil,
+      },
+      compute_moves = true,              -- Detect moved code blocks (opt-in, matches VSCode experimental.showMoves)
+    },
+  }
+end
+
+-- Setup colored and squiggly undercurl
 for _, s in ipairs({ 'Error', 'Warn', 'Info', 'Hint' }) do
   local sp = vim.api.nvim_get_hl(0, { name = 'DiagnosticUnderline' .. s }).sp
   vim.api.nvim_set_hl(0, 'DiagnosticUnderline' .. s, { undercurl = true, sp = sp })
