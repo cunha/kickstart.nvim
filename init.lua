@@ -1014,6 +1014,14 @@ do
   }
 end
 
+-- aerial.nvim for outlines
+do
+  vim.pack.add { gh 'stevearc/aerial.nvim' }
+  require('aerial').setup {
+  }
+  vim.keymap.set("n", "<localleader>o", "<cmd>AerialToggle!<CR>")
+end
+
 -- CodeDiff.nvim
 do
   vim.pack.add { gh "esmuellert/codediff.nvim" }
