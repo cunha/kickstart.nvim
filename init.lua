@@ -744,6 +744,8 @@ do
       rust = { 'rustfmt' },
       sh = { 'shfmt' },
       zsh = { 'shfmt' },
+      latex = { 'tex-fmt' },
+      tex = { 'tex-fmt' },
     },
     formatters = {
       ruff = {
@@ -965,6 +967,7 @@ end
 -- Local plugins/extensions
 do
   require('cunha.yank-with-context').setup { keybind = '<A-y>' }
+  require('cunha.project-server').setup()
 end
 
 -- Language-specific plugins
