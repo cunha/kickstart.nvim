@@ -1051,4 +1051,9 @@ for _, s in ipairs({ 'Error', 'Warn', 'Info', 'Hint' }) do
   vim.api.nvim_set_hl(0, 'DiagnosticUnderline' .. s, { undercurl = true, sp = sp })
 end
 
+-- CsvView
+do
+  vim.pack.add { gh "hat0uma/csvview.nvim" }
+  require('csvview').setup {}
+end
 -- vim: ts=2 sts=2 sw=2 et
